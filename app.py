@@ -2,9 +2,13 @@ import joblib
 import pandas as pd
 import streamlit as st
 
-model = joblib.load("crop_model.pkl")
-
 st.title("Crop Recommendation System")
+
+try:
+    model = joblib.load("crop_model.pkl")
+except Exception as e:
+    st.error(f"Could not load the model: {e}")
+    st.stop()
 
 values = {
     "N": st.number_input("Nitrogen (N)", 0, 140, 90),
@@ -17,10 +21,13 @@ values = {
 }
 
 if st.button("Recommend Crop"):
-    probs = model.predict_proba(pd.DataFrame([values]))[0]
-    top = pd.Series(probs, index=model.classes_).nlargest(3)
-    st.success(f"Recommended crop: {top.index[0]}")
-    st.write("Top 3 suggestions")
-    st.dataframe(top.rename("Probability"))
+    try:
+        probs = model.predict_proba(pd.DataFrame([values]))[0]
+        top = pd.Series(probs, index=model.classes_).nlargest(3)
+        st.success(f"Recommended crop: {top.index[0]}")
+        st.write("Top 3 suggestions")
+        st.dataframe(top.rename("Probability"))
+    except Exception as e:
+        st.error(f"Prediction failed: {e}")
 
 st.caption("For educational use only.")
