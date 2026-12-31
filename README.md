@@ -37,8 +37,8 @@ Accuracy, macro F1-score, 5-fold cross-validation and confusion matrix.
 Random Forest cross-validation accuracy: 99.32% (±0.43)
 
 ## Screenshots
-![App](results/app_demo.png)
-![Confusion Matrix](results/confusion_matrix.png)
+![App](results/app-demo.png)
+![Confusion Matrix](results/confusion_matrix%20(1).png)
 ![Feature Importance](results/feature_importance.png)
 
 ## Limitations
